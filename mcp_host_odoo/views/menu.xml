@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_mcp_root" name="AI Agent (MCP)" sequence="10"/>
+
+    <record id="action_mcp_explore" model="ir.actions.act_window">
+        <field name="name">Explore MCP</field>
+        <field name="res_model">mcp.explore</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{"default_tools_json": "", "default_models_json": "", "default_templates_json": ""}</field>
+    </record>
+    <menuitem id="menu_mcp_explore" name="Explore" parent="menu_mcp_root" action="action_mcp_explore" sequence="20"/>
+
+    <record id="action_mcp_chat_sessions" model="ir.actions.act_window">
+        <field name="name">Agent Chat</field>
+        <field name="res_model">mcp.chat.session</field>
+        <field name="view_mode">tree,form</field>
+        <field name="target">current</field>
+    </record>
+    <menuitem id="menu_mcp_chat" name="Chat" parent="menu_mcp_root" action="action_mcp_chat_sessions" sequence="30"/>
+</odoo>
+
+

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mcp_chat_session_tree" model="ir.ui.view">
+        <field name="name">mcp.chat.session.tree</field>
+        <field name="model">mcp.chat.session</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="last_result"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_mcp_chat_session_form" model="ir.ui.view">
+        <field name="name">mcp.chat.session.form</field>
+        <field name="model">mcp.chat.session</field>
+        <field name="arch" type="xml">
+            <form string="Agent Chat">
+                <header>
+                    <button name="action_call_tool" string="Call Tool" type="object" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                    <notebook>
+                        <page string="Messages">
+                            <field name="message_ids">
+                                <tree editable="bottom">
+                                    <field name="role"/>
+                                    <field name="content"/>
+                                    <field name="tool_name"/>
+                                    <field name="tool_args"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Last Result">
+                            <field name="last_result" widget="text"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>
+
+
